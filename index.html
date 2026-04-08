@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>First Company – Gestion des Ordures Ménagères</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --blue-deep:   #0a2a5e;
+      --blue-mid:    #1a4fb5;
+      --blue-light:  #3b82f6;
+      --blue-pale:   #dbeafe;
+      --white:       #ffffff;
+      --off-white:   #f0f6ff;
+      --text-dark:   #0d1b3e;
+      --text-muted:  #4a6490;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      background: rgba(10, 42, 94, 0.96);
+      backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 70px;
+      border-bottom: 2px solid var(--blue-light);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 3px;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--blue-light); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--blue-light); }
+    .nav-cta {
+      background: var(--blue-light);
+      color: var(--white) !important;
+      padding: .45rem 1.2rem;
+      border-radius: 4px;
+      transition: background .2s !important;
+    }
+    .nav-cta:hover { background: var(--blue-mid) !important; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(145deg, var(--blue-deep) 0%, #0e3d8a 50%, var(--blue-mid) 100%);
+      display: flex; align-items: center;
+      padding: 120px 5% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1'%3E%3Ccircle cx='40' cy='40' r='30'/%3E%3Ccircle cx='40' cy='40' r='20'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3C/g%3E%3C/svg%3E") repeat;
+      opacity: 1;
+    }
+
+    /* large decorative circle */
+    #hero::after {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59,130,246,0.18) 0%, transparent 70%);
+      right: -100px; top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .hero-content { max-width: 680px; position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(59,130,246,0.2);
+      border: 1px solid var(--blue-light);
+      color: #93c5fd;
+      padding: .3rem .9rem;
+      border-radius: 50px;
+      font-size: .8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      animation: fadeUp .8s ease both;
+    }
+    .hero-badge::before { content: '♻'; font-size: 1rem; }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 8vw, 6.5rem);
+      line-height: .95;
+      color: var(--white);
+      letter-spacing: 2px;
+      animation: fadeUp .8s .15s ease both;
+    }
+    h1 span { color: var(--blue-light); }
+
+    .hero-sub {
+      margin-top: 1.5rem;
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+      max-width: 500px;
+      animation: fadeUp .8s .3s ease both;
+    }
+
+    .hero-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      margin-top: 2.5rem;
+      animation: fadeUp .8s .45s ease both;
+    }
+    .btn-primary {
+      background: var(--blue-light);
+      color: var(--white);
+      padding: .85rem 2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .95rem;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(59,130,246,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(59,130,246,0.5); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.4);
+      color: var(--white);
+      padding: .85rem 2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .95rem;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; flex-wrap: wrap;
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      animation: fadeUp .8s .6s ease both;
+    }
+    .stat { display: flex; flex-direction: column; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--blue-light);
+      letter-spacing: 1px;
+    }
+    .stat-label { font-size: .78rem; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 1.5px; }
+
+    /* ── SECTION COMMONS ── */
+    section { padding: 100px 5%; }
+    .section-tag {
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--blue-light);
+      font-weight: 600;
+      margin-bottom: .6rem;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      letter-spacing: 1px;
+      line-height: 1.05;
+      color: var(--text-dark);
+    }
+    .section-desc {
+      margin-top: .9rem;
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 540px;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--off-white); }
+    .services-header { margin-bottom: 3.5rem; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 2rem 1.8rem;
+      border: 1px solid #e3eaf5;
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--blue-mid), var(--blue-light));
+      transform: scaleX(0);
+      transition: transform .3s;
+      transform-origin: left;
+    }
+    .service-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(26,79,181,0.12); border-color: var(--blue-pale); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      width: 56px; height: 56px;
+      background: var(--blue-pale);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 1.2rem;
+    }
+    .service-card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: .6rem;
+      color: var(--text-dark);
+    }
+    .service-card p { font-size: .9rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ── ABOUT ── */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+      height: 420px;
+    }
+    .about-big-box {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--blue-deep), var(--blue-mid));
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .about-big-box::after {
+      content: '♻';
+      font-size: 18rem;
+      opacity: .06;
+      position: absolute;
+      line-height: 1;
+    }
+    .about-big-box-text {
+      position: relative; z-index: 1;
+      text-align: center; color: var(--white);
+    }
+    .about-big-box-text .big-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      color: var(--blue-light);
+      line-height: 1;
+    }
+    .about-big-box-text p { font-size: .85rem; color: rgba(255,255,255,.6); text-transform: uppercase; letter-spacing: 2px; }
+
+    .about-pill {
+      position: absolute;
+      background: var(--white);
+      border-radius: 50px;
+      padding: .7rem 1.3rem;
+      box-shadow: 0 4px 24px rgba(0,0,0,.12);
+      display: flex; align-items: center; gap: .6rem;
+      font-size: .82rem; font-weight: 600;
+      color: var(--text-dark);
+      white-space: nowrap;
+    }
+    .about-pill .dot { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; }
+    .pill-1 { bottom: 28px; left: -20px; }
+    .pill-2 { top: 28px; right: -20px; }
+
+    .about-content { }
+    .about-content .section-desc { max-width: 100%; }
+    .about-list { margin-top: 1.8rem; display: flex; flex-direction: column; gap: .9rem; }
+    .about-item {
+      display: flex; align-items: flex-start; gap: .9rem;
+    }
+    .about-check {
+      width: 22px; height: 22px; flex-shrink: 0;
+      background: var(--blue-pale);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--blue-mid);
+      font-size: .75rem;
+      margin-top: 2px;
+    }
+    .about-item p { font-size: .92rem; color: var(--text-muted); line-height: 1.5; }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--blue-deep);
+      text-align: center;
+    }
+    #contact .section-title { color: var(--white); }
+    #contact .section-tag { color: #93c5fd; }
+    #contact .section-desc { color: rgba(255,255,255,.6); margin: .9rem auto 0; }
+
+    .contact-cards {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .contact-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      padding: 1.6rem 2rem;
+      min-width: 200px;
+      display: flex; align-items: center; gap: 1rem;
+      transition: background .2s, transform .2s;
+    }
+    .contact-card:hover { background: rgba(255,255,255,.1); transform: translateY(-3px); }
+    .contact-icon { font-size: 1.5rem; }
+    .contact-info { text-align: left; }
+    .contact-info .label { font-size: .7rem; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,.4); margin-bottom: .2rem; }
+    .contact-info .value { font-size: .95rem; font-weight: 600; color: var(--white); }
+
+    /* ── SOCIAL ── */
+    #social {
+      background: #040f2b;
+      text-align: center;
+      padding: 70px 5%;
+    }
+    #social .section-tag { color: #93c5fd; }
+    #social h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      letter-spacing: 1px;
+      color: var(--white);
+      margin-bottom: .6rem;
+    }
+    #social p { color: rgba(255,255,255,.5); font-size: .95rem; margin-bottom: 2.5rem; }
+
+    .social-links {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 1rem;
+    }
+    .social-btn {
+      display: inline-flex; align-items: center; gap: .75rem;
+      padding: .85rem 1.8rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .9rem;
+      letter-spacing: .5px;
+      transition: transform .25s, box-shadow .25s, filter .25s;
+    }
+    .social-btn:hover { transform: translateY(-3px); filter: brightness(1.1); }
+    .social-btn svg { width: 20px; height: 20px; fill: currentColor; flex-shrink: 0; }
+
+    .soc-fb   { background: #1877f2; color: #fff; box-shadow: 0 4px 20px rgba(24,119,242,.35); }
+    .soc-ig   { background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color: #fff; box-shadow: 0 4px 20px rgba(220,39,67,.35); }
+    .soc-tw   { background: #000; color: #fff; box-shadow: 0 4px 20px rgba(0,0,0,.4); }
+    .soc-wa   { background: #25d366; color: #fff; box-shadow: 0 4px 20px rgba(37,211,102,.35); }
+    .soc-li   { background: #0077b5; color: #fff; box-shadow: 0 4px 20px rgba(0,119,181,.35); }
+    .soc-yt   { background: #ff0000; color: #fff; box-shadow: 0 4px 20px rgba(255,0,0,.35); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #020d22;
+      color: rgba(255,255,255,.35);
+      text-align: center;
+      padding: 1.6rem 5%;
+      font-size: .82rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: .5rem;
+    }
+    footer a { color: var(--blue-light); text-decoration: none; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      #about { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-visual { height: 280px; }
+      .pill-1, .pill-2 { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════ NAV ════ -->
+<nav>
+  <a href="#hero" class="nav-logo">FIRST<span>.</span>CO</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">À Propos</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#social" class="nav-cta">Réseaux Sociaux</a></li>
+  </ul>
+</nav>
+
+<!-- ════ HERO ════ -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Gestion des Ordures Ménagères</div>
+    <h1>FIRST<br/><span>COMPANY</span></h1>
+    <p class="hero-sub">
+      Une ville propre commence par une gestion responsable des déchets.
+      Nous offrons des solutions modernes, fiables et durables pour les ménages et les entreprises.
+    </p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">Nos Services</a>
+      <a href="#contact" class="btn-outline">Nous Contacter</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Clients Actifs</span></div>
+      <div class="stat"><span class="stat-num">12</span><span class="stat-label">Ans d'Expérience</span></div>
+      <div class="stat"><span class="stat-num">98%</span><span class="stat-label">Satisfaction</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ SERVICES ════ -->
+<section id="services">
+  <div class="services-header">
+    <p class="section-tag">Ce que nous faisons</p>
+    <h2 class="section-title">NOS SERVICES<br/>PROFESSIONNELS</h2>
+    <p class="section-desc">Des prestations adaptées à chaque besoin, pour un environnement sain et durable.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🗑️</div>
+      <h3>Collecte Régulière</h3>
+      <p>Ramassage hebdomadaire et bi-hebdomadaire à domicile, avec des horaires respectés et un service ponctuel.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">♻️</div>
+      <h3>Tri & Recyclage</h3>
+      <p>Séparation intelligente des déchets recyclables pour réduire l'impact environnemental et valoriser les matières.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚚</div>
+      <h3>Transport des Déchets</h3>
+      <p>Véhicules modernes et conformes pour le transport sécurisé des ordures vers les centres de traitement agréés.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏢</div>
+      <h3>Gestion pour Entreprises</h3>
+      <p>Solutions sur mesure pour les entreprises, commerces, restaurants et industries souhaitant externaliser leur gestion des déchets.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧹</div>
+      <h3>Nettoyage Urbain</h3>
+      <p>Balayage, lavage des rues, vidage des corbeilles publiques et entretien des espaces communs.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌿</div>
+      <h3>Déchets Verts</h3>
+      <p>Collecte des déchets organiques, feuilles et résidus de jardinage pour compostage et valorisation naturelle.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════ ABOUT ════ -->
+<section id="about">
+  <div class="about-visual">
+    <div class="about-big-box">
+      <div class="about-big-box-text">
+        <div class="big-num">100%</div>
+        <p>Engagés pour<br/>l'environnement</p>
+      </div>
+    </div>
+    <div class="about-pill pill-1"><span class="dot"></span>Service actif 6j/7</div>
+    <div class="about-pill pill-2">♻️ Zéro déchet perdu</div>
+  </div>
+  <div class="about-content">
+    <p class="section-tag">Notre Mission</p>
+    <h2 class="section-title">POURQUOI<br/>NOUS CHOISIR ?</h2>
+    <p class="section-desc">
+      First Company est née d'une conviction : chaque quartier mérite un cadre de vie propre et sain. Depuis plus de 12 ans, nous accompagnons particuliers et collectivités avec sérieux et innovation.
+    </p>
+    <ul class="about-list">
+      <li class="about-item"><div class="about-check">✓</div><p><strong>Personnel formé et certifié</strong> — Nos équipes sont régulièrement formées aux normes d'hygiène et de sécurité.</p></li>
+      <li class="about-item"><div class="about-check">✓</div><p><strong>Flotte moderne</strong> — Nos véhicules respectent les normes environnementales les plus strictes.</p></li>
+      <li class="about-item"><div class="about-check">✓</div><p><strong>Tarifs transparents</strong> — Des offres claires, sans mauvaises surprises.</p></li>
+      <li class="about-item"><div class="about-check">✓</div><p><strong>Disponibilité</strong> — Une équipe joignable 6 jours sur 7 pour répondre à vos besoins.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ════ CONTACT ════ -->
+<section id="contact">
+  <p class="section-tag">Nous Joindre</p>
+  <h2 class="section-title">CONTACTEZ-NOUS</h2>
+  <p class="section-desc">Notre équipe est disponible pour répondre à toutes vos questions.</p>
+  <div class="contact-cards">
+    <div class="contact-card">
+      <span class="contact-icon">📞</span>
+      <div class="contact-info">
+        <div class="label">Téléphone</div>
+        <div class="value">+225 07 00 00 00</div>
+      </div>
+    </div>
+    <div class="contact-card">
+      <span class="contact-icon">📧</span>
+      <div class="contact-info">
+        <div class="label">Email</div>
+        <div class="value">contact@firstcompany.ci</div>
+      </div>
+    </div>
+    <div class="contact-card">
+      <span class="contact-icon">📍</span>
+      <div class="contact-info">
+        <div class="label">Adresse</div>
+        <div class="value">Abidjan, Côte d'Ivoire</div>
+      </div>
+    </div>
+    <div class="contact-card">
+      <span class="contact-icon">🕗</span>
+      <div class="contact-info">
+        <div class="label">Horaires</div>
+        <div class="value">Lun – Sam : 07h – 18h</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ SOCIAL ════ -->
+<section id="social">
+  <p class="section-tag">Suivez-Nous</p>
+  <h2>REJOIGNEZ NOTRE COMMUNAUTÉ</h2>
+  <p>Restez informé de nos actualités, conseils et initiatives écologiques</p>
+  <div class="social-links">
+
+    <!-- Facebook -->
+    <a href="https://facebook.com/firstcompany" target="_blank" rel="noopener" class="social-btn soc-fb">
+      <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+      Facebook
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://instagram.com/firstcompany" target="_blank" rel="noopener" class="social-btn soc-ig">
+      <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" fill="#fff"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+      Instagram
+    </a>
+
+    <!-- X / Twitter -->
+    <a href="https://x.com/firstcompany" target="_blank" rel="noopener" class="social-btn soc-tw">
+      <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      X (Twitter)
+    </a>
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/2250700000000" target="_blank" rel="noopener" class="social-btn soc-wa">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+
+    <!-- LinkedIn -->
+    <a href="https://linkedin.com/company/firstcompany" target="_blank" rel="noopener" class="social-btn soc-li">
+      <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+
+    <!-- YouTube -->
+    <a href="https://youtube.com/@firstcompany" target="_blank" rel="noopener" class="social-btn soc-yt">
+      <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#ff0000"/></svg>
+      YouTube
+    </a>
+
+  </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <span>© 2026 <strong style="color:rgba(255,255,255,.6)">First Company</strong>. Tous droits réservés.</span>
+  <span>Gestion responsable des ordures ménagères — Abidjan, Côte d'Ivoire</span>
+  <span>Conçu par <a href="#">First Company Digital</a></span>
+</footer>
+
+</body>
+</html>
